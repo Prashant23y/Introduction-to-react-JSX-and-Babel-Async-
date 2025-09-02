@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>React SPA Without Vite</title>
+    <script
+      src="https://unpkg.com/react@18/umd/react.development.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+      crossorigin
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+      }
+      nav {
+        background: lightblue;
+        padding: 14px;
+        display: flex;
+        justify-content: center;
+      }
+      nav button {
+        color: white;
+        background: transparent;
+        border: none;
+        margin: 15px;
+        font-size: 17px;
+        cursor: pointer;
+      }
+      nav button:hover {
+        text-decoration: underline;
+      }
+      .page {
+        padding: 10px;
+        text-align: center;
+        font-size: 18px;
+      }
+      .homePage {
+        background-color: #9c9cdc;
+      }
+      .aboutPage {
+        background-color: #e5aca5;
+      }
+      .contactPage {
+        background-color: #d5f9d5;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState } = React;
+
+      function DynamicSPA() {
+        const [page, setPage] = useState("home");
+
+        const renderPage = () => {
+          switch (page) {
+            case "home":
+              return <h2 className="homePage">🏠 Welcome to Home Page</h2>;
+            case "about":
+              return <h2 className="aboutPage">📘 About Us</h2>;
+            case "contact":
+              return <h2 className="contactPage">📞 Contact Us</h2>;
+            default:
+              return <h2 className="errorPage">404 - Page Not Found</h2>;
+          }
+        };
+
+        return (
+          <div>
+            <nav>
+              <button onClick={() => setPage("home")}>Home</button>
+              <button onClick={() => setPage("about")}>About</button>
+              <button onClick={() => setPage("contact")}>Contact</button>
+            </nav>
+            {renderPage()}
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<DynamicSPA />);
+    </script>
+  </body>
+</html>
